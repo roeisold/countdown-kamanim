@@ -208,7 +208,7 @@
         </div>
 
         <button id="toggleModeBtn" class="action-btn">הצג ברוטו (כולל סופ"שים)</button>
-        <div class="mode-label" id="modeLabel" style="margin-top:15px; font-size:14px; color:#7f8c8d; margin-bottom:25px;">מצב נוכחי: נטו</div>
+        <div class="mode-label" id="modeLabel" style="margin-top:15px; font-size:14px; color:#7f8c8d; margin-bottom:25px;">מצב נוכחי: נטו (ללא יציאות: 27-28.11, 11-12.12, 18-19.12, 1-2.1)</div>
 
         <div class="did-you-know" id="didYouKnow">
             <span id="dykText" class="dyk-text"></span>
@@ -221,9 +221,13 @@
         const ceremonyDate = new Date('2027-01-13T19:00:00').getTime(); // תאריך הטקס
         const totalCourseMs = endDate - startDate;
 
-        // ניתן להוסיף כאן תאריכי סופ"שים/יציאות בפורמט:
-        // { start: new Date('YYYY-MM-DDTHH:MM:SS').getTime(), end: new Date('YYYY-MM-DDTHH:MM:SS').getTime() }
-        const exclusions = [];
+        // הסופ"שים שבהם יוצאים הביתה (משישי 06:00 עד ראשון 09:00)
+        const exclusions = [
+            { start: new Date('2026-11-27T06:00:00').getTime(), end: new Date('2026-11-29T09:00:00').getTime() },
+            { start: new Date('2026-12-11T06:00:00').getTime(), end: new Date('2026-12-13T09:00:00').getTime() },
+            { start: new Date('2026-12-18T06:00:00').getTime(), end: new Date('2026-12-20T09:00:00').getTime() },
+            { start: new Date('2027-01-01T06:00:00').getTime(), end: new Date('2027-01-03T09:00:00').getTime() }
+        ];
 
         let isNetMode = true;
 
@@ -363,7 +367,7 @@
         document.getElementById('toggleModeBtn').addEventListener('click', () => {
             isNetMode = !isNetMode;
             document.getElementById('toggleModeBtn').innerText = isNetMode ? 'הצג ברוטו (כולל סופ"שים)' : 'הצג נטו';
-            document.getElementById('modeLabel').innerText = isNetMode ? 'מצב נוכחי: נטו' : 'מצב נוכחי: ברוטו (כולל הכל)';
+            document.getElementById('modeLabel').innerText = isNetMode ? 'מצב נוכחי: נטו (ללא יציאות: 27-28.11, 11-12.12, 18-19.12, 1-2.1)' : 'מצב נוכחי: ברוטו (כולל הכל)';
             updateProgress();
         });
 
@@ -373,7 +377,6 @@
 
         function getRandomFact() {
             const facts = [
-                `הידעת? הליכה לאולם הנגב לוקחת כ-${calcPercentFromTotal(3)} מהקורס.`,
                 `הידעת? הנחת תפילין לוקחת כ-${calcPercentFromTotal(5)} מהזמן הכולל.`,
                 `הידעת? יום ג' רפואי אחד שווה ל-${calcPercentFromTotal(1440)} מהקורס.`,
                 `הידעת? לקח לי 1.5% מהקורס להכין את האתר הזה!`,
