@@ -208,7 +208,7 @@
         </div>
 
         <button id="toggleModeBtn" class="action-btn">הצג ברוטו (כולל סופ"שים)</button>
-        <div class="mode-label" id="modeLabel" style="margin-top:15px; font-size:14px; color:#7f8c8d; margin-bottom:25px;">מצב נוכחי: נטו (ללא 1-2.5 ו-8-9.5)</div>
+        <div class="mode-label" id="modeLabel" style="margin-top:15px; font-size:14px; color:#7f8c8d; margin-bottom:25px;">מצב נוכחי: נטו</div>
 
         <div class="did-you-know" id="didYouKnow">
             <span id="dykText" class="dyk-text"></span>
@@ -216,15 +216,14 @@
     </div>
 
     <script>
-        const startDate = new Date('2026-04-23T09:00:00').getTime();
-        const endDate = new Date('2026-05-21T09:00:00').getTime();
-        const ceremonyDate = new Date('2026-05-20T19:00:00').getTime(); // תאריך הטקס
+        const startDate = new Date('2026-11-09T09:00:00').getTime();
+        const endDate = new Date('2027-01-14T09:00:00').getTime();
+        const ceremonyDate = new Date('2027-01-13T19:00:00').getTime(); // תאריך הטקס
         const totalCourseMs = endDate - startDate;
 
-        const exclusions = [
-            { start: new Date('2026-05-01T11:00:00').getTime(), end: new Date('2026-05-03T09:00:00').getTime() },
-            { start: new Date('2026-05-08T11:00:00').getTime(), end: new Date('2026-05-10T09:00:00').getTime() }
-        ];
+        // ניתן להוסיף כאן תאריכי סופ"שים/יציאות בפורמט:
+        // { start: new Date('YYYY-MM-DDTHH:MM:SS').getTime(), end: new Date('YYYY-MM-DDTHH:MM:SS').getTime() }
+        const exclusions = [];
 
         let isNetMode = true;
 
@@ -299,7 +298,7 @@
             pDisplay.innerText = displayPercentage.toFixed(4) + '%';
             pBar.style.width = displayPercentage + '%';
 
-            // לוגיקת סיום (החל מ-19:00 של ה-20.5)
+            // לוגיקת סיום (החל מ-19:00 של ה-13.1)
             if (now >= ceremonyDate) {
                 const hasCelebratedFinal = localStorage.getItem('celebratedFinal');
                 if (!hasCelebratedFinal) {
@@ -364,7 +363,7 @@
         document.getElementById('toggleModeBtn').addEventListener('click', () => {
             isNetMode = !isNetMode;
             document.getElementById('toggleModeBtn').innerText = isNetMode ? 'הצג ברוטו (כולל סופ"שים)' : 'הצג נטו';
-            document.getElementById('modeLabel').innerText = isNetMode ? 'מצב נוכחי: נטו (ללא 1-2.5 ו-8-9.5)' : 'מצב נוכחי: ברוטו (כולל הכל)';
+            document.getElementById('modeLabel').innerText = isNetMode ? 'מצב נוכחי: נטו' : 'מצב נוכחי: ברוטו (כולל הכל)';
             updateProgress();
         });
 
