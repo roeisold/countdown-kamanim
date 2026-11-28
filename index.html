@@ -202,7 +202,7 @@
         <button id="celebrate50Btn" class="celebrate-50-btn">🚨 הגענו ל-50%! לחץ לפתיחה 🚨</button>
         <button id="celebrateFinalBtn" class="celebrate-final-btn">🔓 לחץ כאן ליציאה לחופשי! 🔓</button>
 
-        <div class="percentage" id="percentageDisplay">0.0000%</div>
+        <div class="percentage" id="percentageDisplay">0.00000%</div>
         <div class="progress-bar-container" id="progressBarContainer">
             <div class="progress-bar" id="progressBar"></div>
         </div>
@@ -299,7 +299,7 @@
             const finalBtn = document.getElementById('celebrateFinalBtn');
             const halfwayBtn = document.getElementById('celebrate50Btn');
 
-            pDisplay.innerText = displayPercentage.toFixed(4) + '%';
+            pDisplay.innerText = displayPercentage.toFixed(5) + '%';
             pBar.style.width = displayPercentage + '%';
 
             // לוגיקת סיום (החל מ-19:00 של ה-13.1)
@@ -372,7 +372,7 @@
         });
 
         function calcPercentFromTotal(minutes) {
-            return ((minutes * 60 * 1000 / totalCourseMs) * 100).toFixed(4) + '%';
+            return ((minutes * 60 * 1000 / totalCourseMs) * 100).toFixed(5) + '%';
         }
 
         function getRandomFact() {
